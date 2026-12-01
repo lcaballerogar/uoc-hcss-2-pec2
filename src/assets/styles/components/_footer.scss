@@ -68,7 +68,7 @@
   margin: 0;
   font-size: variables.$font-size-xl;
   color: variables.$color-text-primary; /* [3] */
-  background-color: variables.$color-background-muted;
+  background-color: variables.$color-yellow-500;;
 
   @media (min-width: variables.$breakpoint-lg) {
     min-block-size: auto; /* [8] */
