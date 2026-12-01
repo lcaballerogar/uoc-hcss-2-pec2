@@ -8,7 +8,14 @@
  * Two levels:
  * - Primitives: raw values with no interface role.
  * - Semantics: what a value is for. They always reference a primitive.
+ *
+ * Colors are written in OKLCH: L is the perceived lightness, C the chroma
+ * (how vivid the color is) and H the hue angle. Each one keeps its
+ * original hex value in a comment, the same color in sRGB. The build
+ * (Lightning CSS, in Parcel) adds an sRGB fallback for browsers without
+ * OKLCH support.
  */
+
 
 
 
@@ -19,26 +26,26 @@
 \*------------------------------------*/
 
 // Primitives: color (neutral scale of the design system)
-$color-neutral-0: #fff;
-$color-neutral-100: #ebebeb;
-$color-neutral-200: #dedede;
-$color-neutral-600: #737373;
-$color-neutral-700: #535353;
-$color-neutral-950: #121212;
+$color-neutral-0: oklch(100.0% 0 0); // #fff
+$color-neutral-100: oklch(94.0% 0 0); // #ebebeb
+$color-neutral-200: oklch(90.1% 0 0); // #dedede
+$color-neutral-600: oklch(55.6% 0 0); // #737373
+$color-neutral-700: oklch(44.2% 0 0); // #535353
+$color-neutral-950: oklch(18.2% 0 0); // #121212
 
 // Primitives: color (brand scales of the design system)
-$color-pink-300: #ff67ff;
-$color-pink-500: #f0f;
+$color-pink-300: oklch(75.8% 0.250 327.7); // #ff67ff
+$color-pink-500: oklch(70.2% 0.322 328.4); // #f0f
 
-$color-yellow-300: #fff04d;
-$color-yellow-500: #ffea00;
+$color-yellow-300: oklch(94.0% 0.175 104.0); // #fff04d
+$color-yellow-500: oklch(92.5% 0.194 102.9); // #ffea00
 
-$color-blue-300: #469cff;
-$color-blue-400: #2e8fff;
-$color-blue-800: #003775;
+$color-blue-300: oklch(68.7% 0.168 254.0); // #469cff
+$color-blue-400: oklch(65.3% 0.188 255.1); // #2e8fff
+$color-blue-800: oklch(34.6% 0.119 256.2); // #003775
 
-$color-brown-300: #fdd35d;
-$color-brown-800: #7d5b01;
+$color-brown-300: oklch(88.1% 0.142 89.5); // #fdd35d
+$color-brown-800: oklch(49.4% 0.101 83.1); // #7d5b01
 
 // Primitives: typography
 $font-family-sans: "Switzer", system-ui, sans-serif;

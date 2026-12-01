@@ -2,6 +2,9 @@
   #BOOTSTRAP-CONFIG
 \*------------------------------------*/
 
+@use "sass:color";
+@use "sass:map";
+@use "sass:meta";
 @use "variables";
 
 /**
@@ -11,8 +14,10 @@
  * Keys are Bootstrap variable names without the `$`.
  *
  * 1. Square corners on every component, as in the designs.
- * 2. Bootstrap computes tints and shades of this color with Sass functions,
- *    so it must be an sRGB color (hex or rgb), not oklch().
+ * 2. Bootstrap computes tints and shades of this color with Sass's legacy
+ *    color functions (mix), which only accept sRGB colors. The tokens are
+ *    written in OKLCH, so every color in the map is converted to sRGB at
+ *    the end of this file (see [11]).
  * 3. Bootstrap's focus shadows are turned off: the project draws its own
  *    :focus-visible outline in the elements layer, the same for every
  *    control.
@@ -31,6 +36,9 @@
  *    button, instead of the primary blue.
  * 10. Speaker cards: no border, grey background and the design's 12px
  *     inner spacing.
+ * 11. color.to-space() converts each color of the map from OKLCH to sRGB,
+ *     the same color in the space Bootstrap's functions accept. The map
+ *     keeps the tokens readable and the conversion is written once.
 
  */
 
@@ -66,3 +74,9 @@ $config: (
     "xxl": variables.$breakpoint-xxl,
   ), /* [6] */
 );
+
+@each $key, $value in $config { /* [11] */
+  @if meta.type-of($value) == "color" {
+    $config: map.set($config, $key, color.to-space($value, rgb));
+  }
+}
