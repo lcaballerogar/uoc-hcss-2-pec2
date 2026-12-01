@@ -16,6 +16,15 @@
  * 3. Same box as the header controls: 40px minimum height.
  * 4. The button sits in the bottom right corner of the column.
  * 5. Minimum space above the form when its container leaves no free space.
+ * 6. Error messages (Bootstrap's .invalid-feedback) line up with the label
+ *    and input text. Bootstrap shows them only next to a field with
+ *    .is-invalid, which main.js adds after a submit attempt. Their color
+ *    and the field's underline are set again with Bootstrap's own custom
+ *    properties: the paragraph color of the elements layer and the
+ *    underline color above sit in higher layers than Bootstrap, so they
+ *    would hide its invalid state.
+ * 7. Message after sending, announced by screen readers (role="status").
+ *    Empty until the form is sent, so it takes no space.
  */
 
 .c-newsletter {
@@ -30,11 +39,21 @@
   padding-inline: variables.$spacing-footer; /* [2] */
 }
 
+.c-newsletter__error {
+  padding-inline: variables.$spacing-footer; /* [6] */
+  margin-block: variables.$spacing-1 0;
+  color: var(--bs-form-invalid-color); /* [6] */
+}
+
 .c-newsletter__input {
   min-block-size: variables.$size-control-min-height; /* [3] */
   padding-inline: variables.$spacing-footer; /* [2] */
   border-color: variables.$color-text-primary;
   border-width: 0 0 1.5px; /* [1] */
+
+  &.is-invalid {
+    border-color: var(--bs-form-invalid-border-color); /* [6] */
+  }
 }
 
 .c-newsletter__actions {
@@ -58,4 +77,17 @@
   padding-inline: variables.$spacing-control-inline;
   margin-inline-start: auto; /* [4] */
   line-height: variables.$line-height-tight;
+}
+
+.c-newsletter__terms .c-newsletter__error {
+  padding-inline: 0; /* [6] */
+}
+
+.c-newsletter__status {
+  padding-inline: variables.$spacing-footer; /* [7] */
+  margin: 0;
+
+  &:not(:empty) {
+    margin-block-start: variables.$spacing-4;
+  }
 }

@@ -3,25 +3,35 @@
     <h2 class="c-footer__title" id="newsletter-title">Stay in the margins</h2>
     <p class="c-footer__intro">One email a month with festival news, new speakers and writing tips. No spam, ever.</p>
 
-    <form class="c-newsletter" action="#" method="post">
+        <form class="c-newsletter js-newsletter" name="newsletter" method="post" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="newsletter" />
+      <p hidden>
+        <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
       <div class="c-newsletter__field">
         <label class="c-newsletter__label form-label" for="newsletter-email">Email*</label>
-        <input class="c-newsletter__input form-control" type="email" id="newsletter-email" name="email" autocomplete="email" required />
+        <input class="c-newsletter__input form-control" type="email" id="newsletter-email" name="email" autocomplete="email" required data-error="newsletter-email-error" />
+        <p class="c-newsletter__error invalid-feedback" id="newsletter-email-error">Enter a valid email address, such as name@example.com.</p>
       </div>
 
       <div class="c-newsletter__field">
         <label class="c-newsletter__label form-label" for="newsletter-name">Full name*</label>
-        <input class="c-newsletter__input form-control" type="text" id="newsletter-name" name="name" autocomplete="name" required />
+        <input class="c-newsletter__input form-control" type="text" id="newsletter-name" name="name" autocomplete="name" required data-error="newsletter-name-error" />
+        <p class="c-newsletter__error invalid-feedback" id="newsletter-name-error">Enter your full name.</p>
       </div>
 
       <div class="c-newsletter__actions">
         <div class="c-newsletter__terms form-check">
-          <input class="form-check-input" type="checkbox" id="newsletter-terms" name="terms" required />
+          <input class="form-check-input" type="checkbox" id="newsletter-terms" name="terms" required data-error="newsletter-terms-error" />
           <label class="form-check-label" for="newsletter-terms">I agree to terms and conditions*</label>
+          <p class="c-newsletter__error invalid-feedback" id="newsletter-terms-error">Accept the terms and conditions to subscribe.</p>
         </div>
 
         <button class="c-newsletter__submit btn btn-dark" type="submit">Subscribe</button>
       </div>
+
+      <p class="c-newsletter__status js-newsletter-status" role="status"></p>
     </form>
   </section>
 
