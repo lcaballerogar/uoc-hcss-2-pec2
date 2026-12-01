@@ -17,6 +17,8 @@
  * 4. Container query on the "speaker" container (components/_speakers.scss):
  *    when the card is wide (one card per row on a wide phone or a small
  *    tablet), the portrait moves to the left.
+ * 5. The role label is black with white text (18.7:1), like the other
+ *    inverse elements of the site.
  */
 
 .c-speaker {
@@ -46,7 +48,7 @@
   padding-inline: variables.$spacing-tag-inline;
   margin: 0;
   font-size: variables.$font-size-xs;
-  color: variables.$color-text-primary;
+  color: variables.$color-text-inverse;
   background-color: variables.$color-background-tag;
 }
 

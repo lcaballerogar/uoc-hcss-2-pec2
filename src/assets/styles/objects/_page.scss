@@ -5,7 +5,8 @@
 @use "../settings/variables";
 
 /**
- * Page container for the main content of every page: side gutters and the
+ * Page container for the main content of every page: a maximum width (the
+ * 1440px of the design, centered on wider screens), side gutters and the
  * large space under the header. It sets no colors or typography, only
  * spacing, so it can wrap any content.
  */
