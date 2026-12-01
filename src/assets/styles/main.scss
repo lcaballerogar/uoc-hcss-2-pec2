@@ -32,13 +32,13 @@
  *
  * ELEMENTS
  * Page.................Base font size, typography and colors for html and body.
- * Headings.............h1 and h2 sizes and weight.
+ * Headings.............h1, h2 and h3 sizes and weight.
  * Paragraphs...........Reading text color and spacing.
- * Text.....................Inline text elements: strong, b.
+ * Text.................Inline text elements: strong, b.
  * Links................Inherited link color and visible keyboard focus.
  *
  * OBJECTS
- * Page.................Page container: side gutters and top spacing.
+ * Page.................Page container: maximum width, side gutters and spacing.
  * Layout...............12-column layout grid of the designs.
  *
  * COMPONENTS
@@ -48,13 +48,13 @@
  * Page-header..........Page title and intro.
  * Speakers.............Speaker grid (Flexbox).
  * Speaker..............Speaker card (Bootstrap card, container query).
- * Programme............Festival programme table.
- * Article-layout........Article page grid (12 columns, subgrid).
+ * Programme............Festival programme table (container query).
+ * Article-layout.......Article page grid (12 columns, subgrid).
  * Article-header.......Article title, byline, date and topics.
  * Tags.................Topic labels.
  * Article-content......Long-form text in plain HTML (:where(), :has()).
- * Latest...............List of recent articles (grey cards).
- * Article-info.........Further info and author box (subgrid).
+ * Latest...............List of recent articles (container query).
+ * Article-info.........Further info and author box (auto-fit, subgrid).
  * Share................Links to share the page.
  * More.................Sideways row of related articles (cqi, scroll snap).
  * Poster...............Front page poster (Grid, @supports, container query).
