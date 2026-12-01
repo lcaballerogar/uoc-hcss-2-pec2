@@ -55,10 +55,8 @@ $font-size-4xl: 3rem;     // 48px
 
 $font-weight-regular: 400;
 $font-weight-medium: 600;
-$font-weight-black: 900;
 
 $line-height-tight: 1.2;
-$line-height-display: 0.8;
 
 // Primitives: spacing: n × 4px, named after n
 $spacing-1: 0.25rem;      // 4px
@@ -164,6 +162,7 @@ $border-divider: $border-width-thick solid $color-text-primary;
 // Sizes
 $size-page-max: 90rem;                   // 1440px, the width of the design
 $size-control-min-height: $size-10;
+$size-target-min: 1.5rem;                // 24px, minimum target size for links in lists (WCAG 2.5.8)
 $size-header: $size-control-min-height;  // the header is as tall as its controls
 $size-table-row-min-height: 7.5rem;      // 120px
 $size-poster-min-height: 56rem;          // 896px

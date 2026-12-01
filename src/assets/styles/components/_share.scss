@@ -26,5 +26,8 @@
 }
 
 .c-share__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: variables.$size-target-min;
   color: inherit;
 }

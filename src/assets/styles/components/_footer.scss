@@ -124,6 +124,9 @@
 }
 
 .c-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: variables.$size-target-min;
   color: inherit; /* [6] */
   text-decoration: none;
 
