@@ -10,7 +10,7 @@
  * Write any other JavaScript below
  */
 
-import * as bootstrap from 'bootstrap';
+import 'bootstrap';
 
 /**
  * Header menu: hidden while the footer reaches the top of the viewport.
