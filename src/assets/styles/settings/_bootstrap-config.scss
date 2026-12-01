@@ -26,7 +26,9 @@
  *    button (.btn-dark).
  * 8. Form labels in secondary text, as in the designs.
  * 9. Bootstrap's default checkbox border is a translucent grey (about
- *    1.4:1 on white). WCAG 1.4.11 asks for 3:1 on form controls.
+ *    1.4:1 on white). WCAG 1.4.11 asks for 3:1 on form controls. When
+ *    checked, the box takes the darkest neutral, like the Subscribe
+ *    button, instead of the primary blue.
  * 10. Speaker cards: no border, grey background and the design's 12px
  *     inner spacing.
 
@@ -50,6 +52,8 @@ $config: (
   "navbar-brand-padding-y": 0, /* [5] */
   "form-label-color": variables.$color-text-secondary, /* [8] */
   "form-check-input-border": 1px solid variables.$color-text-primary, /* [9] */
+  "form-check-input-checked-bg-color": variables.$color-neutral-950, /* [9] */
+  "form-check-input-checked-border-color": variables.$color-neutral-950, /* [9] */
   "navbar-light-color": variables.$color-text-primary, /* [4] */
   "navbar-light-hover-color": variables.$color-text-primary, /* [4] */
   "navbar-light-active-color": variables.$color-text-primary, /* [4] */
