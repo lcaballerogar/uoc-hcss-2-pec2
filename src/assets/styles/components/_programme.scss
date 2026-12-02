@@ -68,9 +68,17 @@
  *     pseudo-element stretched-link leaves free. The date cell sits above
  *     the stretched area (z-index 2 over Bootstrap's 1), so it is not part
  *     of the first session's link.
-  * 17. On hover or keyboard focus, the arrow turns 45 degrees clockwise and
+ * 17. On hover or keyboard focus, the arrow turns 45 degrees clockwise and
  *     points right, towards the page the row leads to. :where() keeps the
  *     selector at one class of specificity.
+  * 18. New units (container): the date grows with the table, from 24px to
+ *     32px. 3cqi is 3% of the programme container's inline size, so the
+ *     date keeps its proportion to the date column (15% of the table)
+ *     whatever the screen. clamp() keeps it between two sizes of the
+ *     type scale.
+ * 19. New units (font-relative): the arrow is as tall and wide as one line
+ *     of the cell's text (1lh), so it lines up with the first line of the
+ *     session at any font size.
  */
 
 .c-programme {
@@ -155,7 +163,7 @@
   position: relative; /* [16] */
   z-index: 2;
   padding: variables.$spacing-table-cell;
-  font-size: variables.$font-size-2xl;
+  font-size: clamp(#{variables.$font-size-xl}, 3cqi, #{variables.$font-size-2xl}); /* [18] */
   font-weight: variables.$font-weight-regular;
   line-height: variables.$line-height-tight;
   vertical-align: top;
@@ -178,8 +186,8 @@
 
   &::before { /* [5] [16] */
     display: inline-block;
-    inline-size: 1.5rem;
-    block-size: 1.5rem;
+    inline-size: 1lh; /* [19] */
+    block-size: 1lh;
     content: "";
     background-color: currentcolor;
     mask: functions.icon("Arrows", "arrow-right-up-line") center / contain no-repeat;
