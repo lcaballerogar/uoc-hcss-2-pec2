@@ -50,6 +50,27 @@
  *     the row's padding) and keeps the row's padding as its own.
  * 12. Middle dot between time and venue, with an empty alternative text so
  *     screen readers do not read it.
+ * 13. Each row stores its own shade in --row-color, so other rules can
+ *     reuse it (see [14]).
+ * 14. While the pointer is over a session link, or the link has keyboard
+ *     focus, its row takes a tint of the day color. color-mix() blends the
+ *     day color into the row shade in the OKLCH space. At 30% the grey
+ *     text of narrow tables keeps at least 4.67:1 on every day color.
+ *     :has() selects the row from the state of its link; :where() keeps it
+ *     at two classes of specificity.
+ * 15. Wide gamut: on Display P3 screens the day colors take more vivid
+ *     tones, with the same lightness and hue. color-gamut tells whether the
+ *     screen can show them; other screens keep the sRGB tones.
+ * 16. The whole row is the link's target: Bootstrap's stretched-link
+ *     helper (in the HTML) stretches the link's ::after over its nearest
+ *     positioned ancestor, the row. A table row cannot sit inside an <a>,
+ *     so this keeps the HTML valid. The arrow icon uses ::before, the
+ *     pseudo-element stretched-link leaves free. The date cell sits above
+ *     the stretched area (z-index 2 over Bootstrap's 1), so it is not part
+ *     of the first session's link.
+  * 17. On hover or keyboard focus, the arrow turns 45 degrees clockwise and
+ *     points right, towards the page the row leads to. :where() keeps the
+ *     selector at one class of specificity.
  */
 
 .c-programme {
@@ -112,14 +133,27 @@
 }
 
 .c-programme__row {
-  background-color: var(--row-color-odd); /* [3] */
+  --row-color: var(--row-color-odd); /* [3] [13] */
+
+  position: relative; /* [16] */
+  background-color: var(--row-color);
 
   &:nth-child(even) {
-    background-color: var(--row-color-even); /* [3] */
+    --row-color: var(--row-color-even); /* [3] [13] */
+  }
+
+  &:where(:has(.c-programme__link:hover, .c-programme__link:focus-visible)) { /* [14] */
+    background-color: color-mix(in oklch, var(--day-color) 30%, var(--row-color));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.2s;
   }
 }
 
 .c-programme__date {
+  position: relative; /* [16] */
+  z-index: 2;
   padding: variables.$spacing-table-cell;
   font-size: variables.$font-size-2xl;
   font-weight: variables.$font-weight-regular;
@@ -142,13 +176,39 @@
   display: inline-flex;
   color: inherit;
 
-  &::after { /* [5] */
+  &::before { /* [5] [16] */
     display: inline-block;
     inline-size: 1.5rem;
     block-size: 1.5rem;
     content: "";
     background-color: currentcolor;
     mask: functions.icon("Arrows", "arrow-right-up-line") center / contain no-repeat;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate 0.2s; /* [17] */
+    }
+  }
+
+  &:where(:hover, :focus-visible)::before {
+    rotate: 45deg; /* [17] */
+  }
+}
+
+@media (color-gamut: p3) { /* [15] */
+  .c-programme__day--thursday {
+    --day-color: #{variables.$color-day-1-p3};
+  }
+
+  .c-programme__day--friday {
+    --day-color: #{variables.$color-day-2-p3};
+  }
+
+  .c-programme__day--saturday {
+    --day-color: #{variables.$color-day-3-p3};
+  }
+
+  .c-programme__day--sunday {
+    --day-color: #{variables.$color-day-4-p3};
   }
 }
 

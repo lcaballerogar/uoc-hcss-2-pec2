@@ -47,6 +47,14 @@ $color-blue-800: oklch(34.6% 0.119 256.2); // #003775
 $color-brown-300: oklch(88.1% 0.142 89.5); // #fdd35d
 $color-brown-800: oklch(49.4% 0.101 83.1); // #7d5b01
 
+// Primitives: color (wide gamut). Same lightness and hue as the 300 tones,
+// with the highest chroma that Display P3 screens can show (sRGB screens
+// cannot show them; see components/_programme.scss).
+$color-yellow-300-p3: oklch(94.0% 0.195 104.0);
+$color-pink-300-p3: oklch(75.8% 0.270 327.7);
+$color-blue-300-p3: oklch(68.7% 0.180 254.0);
+$color-brown-300-p3: oklch(88.1% 0.180 89.5);
+
 // Primitives: typography
 $font-family-sans: "Switzer", system-ui, sans-serif;
 $font-family-serif: "Sentient", georgia, serif;
@@ -142,6 +150,11 @@ $color-day-1: $color-yellow-300;
 $color-day-2: $color-pink-300;
 $color-day-3: $color-blue-300;
 $color-day-4: $color-brown-300;
+
+$color-day-1-p3: $color-yellow-300-p3;
+$color-day-2-p3: $color-pink-300-p3;
+$color-day-3-p3: $color-blue-300-p3;
+$color-day-4-p3: $color-brown-300-p3;
 
 // Spacing
 $spacing-paragraph: $spacing-4;
