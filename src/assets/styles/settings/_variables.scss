@@ -107,7 +107,8 @@ $color-background-inverse: $color-neutral-950;
 $color-background-highlight: $color-yellow-300;
 
 $color-background-card: $color-neutral-100;
-$color-background-tag: $color-neutral-950;
+$color-background-tag: $color-neutral-200;           // article topic labels
+$color-background-role: $color-background-inverse;   // speaker role labels; with text-inverse: 18.7:1
 
 // Color: text
 $color-text-primary: $color-neutral-950;
