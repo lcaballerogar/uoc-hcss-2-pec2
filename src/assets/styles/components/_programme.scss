@@ -21,10 +21,15 @@
  *    background-color paints it, so it takes the link color
  *    (currentcolor) in every state. The link's accessible name is the
  *    visually hidden text inside it.
- * 6. A black line separates each day from the previous one. It belongs to
- *    the day (tbody), not to its rows, and crosses the full width. On
- *    narrow tables the column headings are hidden, so the table draws the
- *    same line above the first day.
+ * 6. A black line separates each day from the previous one and crosses
+ *    the full width. Each day after the first stores the line in
+ *    --day-divider, as an inset shadow, and its first row and its date
+ *    cell draw it at their top edge. It is not a tbody border: the rows
+ *    and the date cell are positioned (see [16]), so they are painted
+ *    above the table borders and would hide it. The first day has no
+ *    divider, so the shadow falls back to none. On narrow tables the
+ *    column headings are hidden, so the table draws the same line above
+ *    the first day.
  * 7. The wrapper is a size container named "programme", so the table
  *    adapts to the space it has, not to the viewport. A table cannot be
  *    its own container: a container query styles the descendants of the
@@ -71,7 +76,7 @@
  * 17. On hover or keyboard focus, the arrow turns 45 degrees clockwise and
  *     points right, towards the page the row leads to. :where() keeps the
  *     selector at one class of specificity.
-  * 18. New units (container): the date grows with the table, from 24px to
+ * 18. New units (container): the date grows with the table, from 24px to
  *     32px. 3cqi is 3% of the programme container's inline size, so the
  *     date keeps its proportion to the date column (15% of the table)
  *     whatever the screen. clamp() keeps it between two sizes of the
@@ -115,7 +120,7 @@
   --row-color-even: #{variables.$color-background-muted}; /* [3] */
 
   & + & {
-    border-block-start: variables.$border-divider; /* [6] */
+    --day-divider: inset 0 #{variables.$border-width-thick} 0 #{variables.$color-text-primary}; /* [6] */
   }
 
   &--shifted {
@@ -150,6 +155,10 @@
     --row-color: var(--row-color-even); /* [3] [13] */
   }
 
+  &:first-child {
+    box-shadow: var(--day-divider, none); /* [6] */
+  }
+
   &:where(:has(.c-programme__link:hover, .c-programme__link:focus-visible)) { /* [14] */
     background-color: color-mix(in oklch, var(--day-color) 30%, var(--row-color));
   }
@@ -168,6 +177,7 @@
   line-height: variables.$line-height-tight;
   vertical-align: top;
   background-color: var(--day-color); /* [2] */
+  box-shadow: var(--day-divider, none); /* [6] */
 }
 
 .c-programme__cell {
