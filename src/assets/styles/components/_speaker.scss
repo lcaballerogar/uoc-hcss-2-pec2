@@ -16,7 +16,10 @@
  *    not reach 4.5:1 on the card background.
  * 4. Container query on the "speaker" container (components/_speakers.scss):
  *    when the card is wide (one card per row on a wide phone or a small
- *    tablet), the portrait moves to the left.
+ *    tablet), the portrait moves to the left. The card becomes a
+ *    two-column grid: the picture element takes the first column (45%),
+ *    and the portrait fills its height, cropped by object-fit, so the card
+ *    keeps the height of its text.
  * 5. The role label is black with white text (18.7:1), like the other
  *    inverse elements of the site.
  */
@@ -25,7 +28,8 @@
   block-size: 100%; /* [1] */
 
   @container speaker (width >= 30rem) {
-    flex-direction: row; /* [4] */
+    display: grid; /* [4] */
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   }
 }
 
@@ -36,7 +40,8 @@
   object-fit: cover;
 
   @container speaker (width >= 30rem) {
-    inline-size: 45%; /* [4] */
+    block-size: 100%; /* [4] */
+    aspect-ratio: auto;
   }
 }
 

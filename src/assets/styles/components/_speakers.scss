@@ -26,7 +26,7 @@
 
 .c-speakers__item {
   flex: 0 0 100%; /* [1] */
-  container-type: speaker / inline-size; /* [2] */
+  container: speaker / inline-size; /* [2] */
 
   @media (min-width: variables.$breakpoint-md) {
     flex-basis: calc((100% - variables.$spacing-grid-gap) / 2); /* [1] */
