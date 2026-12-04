@@ -45,9 +45,9 @@
  *    inside :where(), which adds no specificity, so each selector weighs
  *    as a single class. The arrow sits in the top right corner, inside the
  *    row's padding.
- * 9. Changing the display of table elements makes some browsers drop the
- *    table semantics, so the HTML repeats them with ARIA roles (table,
- *    rowgroup, row, columnheader, rowheader, cell).
+ * 9. Narrow tables change the display of table elements. Current browsers
+ *    keep the table semantics (WebKit fixed this in 2023), so the HTML
+ *    needs no ARIA roles, which the HTML standard forbids on rows and cells.
  * 10. Narrow tables: the column headings are hidden visually, because each
  *     value is recognised by its place in the row, but stay for screen
  *     readers.
