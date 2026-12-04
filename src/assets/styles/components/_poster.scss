@@ -215,7 +215,7 @@
   background-color: variables.$color-background-primary;
 }
 
-@container poster (width < 62rem) { /* [10] */
+@container poster (width < #{variables.$breakpoint-lg}) { /* [10] */
   .c-poster__grid {
     min-block-size: calc(100svh - #{variables.$size-header}); /* [11] */
   }
@@ -245,7 +245,7 @@
 }
 
 @supports (display: grid) { /* [4] */
-  @container poster (width >= 62rem) { /* [1] */
+  @container poster (width >= #{variables.$breakpoint-lg}) { /* [1] */
     .c-poster__grid {
       display: grid;
       grid-template-rows: repeat(variables.$grid-columns, minmax(0, 1fr));
